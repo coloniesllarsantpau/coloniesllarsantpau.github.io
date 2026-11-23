@@ -7,7 +7,10 @@ Web estàtica de les colonies Llar Sant Pau, generada amb Nuxt.
 Nuxt 4 (Vue 3, TypeScript) amb Node 26 LTS (versions fixades), `ssr: false` i prerenderitzat de les 7 rutes. Generació estàtica a `docs/` (ignorat per git).
 
 - Estils: SCSS amb `sass` i Tailwind 4 (`app/assets/styles/`); les mides de `$mq`, `$device` i `$screen` són mixins SCSS (`variables/_breakpoints.scss`). Sense Google Fonts: les tipografies són a `public/fonts/`.
-- `<html lang>` és `en`, com a la web publicada: amb `ca` Chromium canvia la tipografia de reserva de la «·» i el menú no coincideix.
+- Tipografies (pla 038): Fraunces (títols, `font-titles`) i Atkinson Hyperlegible Next (text, `font-sans`), totes dues OFL, amb l'`OFL.txt` a `public/fonts/*/`. Les mètriques de `_fonts.scss` (`size-adjust` i `*-override`) imiten les de Queens i Aeonik perquè la maquetació no canviï; la negreta és 600 amb -0,02 em i `font-medium`, 500. Si es toquen, cal mirar que la portada faci la mateixa alçada (`visual.spec.js` i `espais.spec.js`).
+- `<html lang>` és `ca` (pla 038): les dues tipografies tenen la «·», i Atkinson aplica la forma catalana de la «l·l».
+- Colors accessibles de la proposta de disseny a `variables/_colors.scss`: `$ink` (tinta), `$yellow-light` i `$photo-veil`. El contorn de focus és `--focus-color` (groc clar sobre blau, verd i la barra del mòbil; tinta sobre vermell, groc i el peu).
+- Menú del mòbil (`MainNavigation.vue`): `<button>` «Menú» amb `aria-expanded`, Escape tanca i torna el focus, el contingut (`#contingut`) és `inert` amb el menú obert i, tancat, el panell és `visibility: hidden`. «Salta al contingut» és al layout.
 - `node_modules`, `.nuxt` i `.output` queden a l'arrel, ignorats per git.
 
 ## Comandes
@@ -51,6 +54,10 @@ Les versions de `package.json` són exactes. Els canvis del `package-lock.json` 
 `scripts/valida.sh` diu si la web funciona. Fa un build net amb Docker (`npm ci`, lint i generate), comprova la sortida de `docs/` (`CNAME` amb el domini, `200.html`, `index.html` de les 7 rutes, pes < 1 GB), extreu la referència i passa les proves de Playwright. Surt amb codi diferent de 0 si res falla. Tot amb Docker; no cal Node.
 
 - Executar: `scripts/valida.sh` (amb `VALIDA_SKIP_BUILD=1` s'aprofita el `docs/` existent).
+- Validació per passos (pla 038): amb `VALIDA_REF_DIR=<una sortida de docs/ desada>`, les comparacions de pàgines (`visual`, `layout`, `text`, `enllacos`, `espais`, `fotos`, `url`) es fan contra aquella sortida (servei `referencia-pas`), i `fitxers` i `sw-retirada` continuen amb `origin/gh-pages`. Les sortides de cada pas es desen a `.referencia-passos/` i les captures dels canvis esperats, a `.captures-validacio/` (tots dos ignorats per git).
+- Canvis volguts: `tests/validacio/tests/canvis-esperats.js`, amb el motiu de cadascun. El conjunt `gh-pages` és la suma de tots els canvis respecte de la web del 2023, i el conjunt `pas`, només el del pas en curs. Un element declarat s'amaga (o es treu) a totes dues bandes; qualsevol altra diferència fa fallar. **En fer un canvi visible, cal declarar-lo aquí.**
+- Guarda d'espais (`espais.spec.js`): l'espai entre blocs de la portada no pot créixer més de 8 px respecte de la referència, i cap ruta no pot desbordar a 320 px més que la referència.
+- Proves pròpies del pla 038, amb els valors escrits: `tipografies.spec.js`, `accessibilitat.spec.js` (lang, «Salta al contingut», focus), `portada.spec.js` (canvis 1, 2, 4 i 5) i `menu.spec.js` (canvi 7).
 - Referència: `origin/gh-pages` extret amb `git archive` a `.referencia/` (ignorat per git; no es versiona cap captura).
 - Servidors: nginx (`tests/validacio/nginx.conf`) imita Pages: `/ruta` fa 301 a `/ruta/`, una ruta inexistent dona 404. No es fa cap petició a producció.
 - Proves (`tests/validacio/`, amb `package.json` propi i Playwright 1.49.1 fixat a la imatge): per ruta i en mòbil i escriptori, codi 200, sense errors de consola, sense recursos propis fallats i amb imatges carregades; navegació pel menú; comparació visual amb la referència; retirada del service worker antic (`sw-*.spec.js`).
@@ -68,7 +75,7 @@ Les versions de `package.json` són exactes. Els canvis del `package-lock.json` 
 - Fitxers a `public/`: `robots.txt`, `sitemap.xml` (les 7 URL canòniques) i `compartir/llar-sant-pau.jpg` (1200×630, retallada de la foto de la portada, sense metadades). En afegir una ruta, cal afegir-la a `seoRoutes`, al sitemap, a `routes.js` i a `nitro.prerender.routes`.
 - `alt`: descriptiu a les fotos de contingut (a `/fotos` ve del camp `alt` de `app/data/photos.ts`, sense repeticions) i `alt=""` a les decoratives; el logo del menú pren el nom de l'`alt` de la imatge i l'enllaç d'Instagram té `aria-label`.
 - `tests/validacio/tests/seo.spec.js` cobreix, per ruta, títol, descripció, `canonical` i `og:` exactes i únics (a l'HTML sense JavaScript, al navegador i en navegar), el JSON-LD, `robots.txt`, `sitemap.xml`, la imatge i que cap `<img>` no quedi sense `alt`. Té els valors escrits a la prova: **en canviar un text a `seo.ts` cal canviar-lo també a `seo.spec.js`**. `text.spec.js` ja no compara el títol amb la referència, i `fitxers.spec.js` accepta els tres fitxers nous.
-- Pendent (canvia el que es veu, no descartat): `lang="ca"`, `h1` i jerarquia de títols, pàgines noves. Cal que l'Albert validi els textos `alt` i la imatge per compartir abans de publicar.
+- Pendent (canvia el que es veu, no descartat): jerarquia de títols (`h1` a les altres rutes), pàgines noves. `lang="ca"` ja hi és (pla 038). Cal que l'Albert validi els textos `alt` i la imatge per compartir abans de publicar.
 
 ## Workflow (CI)
 
