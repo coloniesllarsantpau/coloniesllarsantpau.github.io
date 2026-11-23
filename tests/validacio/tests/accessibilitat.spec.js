@@ -53,7 +53,6 @@ for (const route of routes) {
 }
 
 test('el contorn de focus té el color del tema: groc clar sobre blau i verd, tinta sobre vermell, groc i marró', async ({ page }, testInfo) => {
-  // Al mòbil el menú és sobre la barra fosca a totes les rutes: groc clar.
   const mobile = testInfo.project.name === 'mobil';
   const cases = [
     ['/', 'main a[href="/lacasa"]', 'rgb(242, 192, 68)'],
@@ -63,6 +62,8 @@ test('el contorn de focus té el color del tema: groc clar sobre blau i verd, ti
     ['/', 'footer a[href="/"]', 'rgb(24, 28, 100)'],
   ];
   for (const [route, selector, color] of cases) {
+    // Al mòbil, amb el menú tancat, les entrades no reben el focus: les cobreix menu.spec.js.
+    if (mobile && selector.startsWith('main a')) continue;
     await page.goto(route);
     await page.waitForLoadState('networkidle');
     const link = page.locator(selector).first();
@@ -71,7 +72,6 @@ test('el contorn de focus té el color del tema: groc clar sobre blau i verd, ti
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineColor);
-    const expected = mobile && selector.startsWith('main a') ? 'rgb(242, 192, 68)' : color;
-    expect(outline, `${route} ${selector}`).toBe(expected);
+    expect(outline, `${route} ${selector}`).toBe(color);
   }
 });

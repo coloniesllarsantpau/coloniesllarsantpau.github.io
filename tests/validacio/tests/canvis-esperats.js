@@ -118,12 +118,35 @@ const MAPA_BOTO = {
   enllacosAfegits: [{ href: MAPA_URL, text: 'Obre la ubicació a Google Maps' }],
 };
 
+const MENU_ENTRADES = [
+  ['/lacasa', 'LA CASA'],
+  ['/serveis', 'SERVEIS'],
+  ['/excursions', 'EXCURSIONS'],
+  ['/fotos', 'FOTOS'],
+  ['/collaboradors', 'COL·LABORADORS'],
+  ['/contacte', 'CONTACTE'],
+];
+
+const MENU_MOBIL = {
+  motiu:
+    'T8: al mòbil, el botó del menú diu «Menú» i la barra i el panell són blaus en lloc de negres; tancat, el panell no es veu ni rep el focus (canvi 7)',
+  mides: ['mobil'],
+  pixels: false,
+  capcalera: false,
+  textAfegit: ['Menú'],
+  // Tancat, el panell és `visibility: hidden`: les entrades ja no compten com a text visible (abans eren fora de la
+  // pantalla, però «visibles» i amb parada de Tab). Els enllaços continuen al DOM amb el mateix destí.
+  textTret: MENU_ENTRADES.map(([, text]) => text),
+  enllacosTrets: MENU_ENTRADES.map(([href, text]) => ({ href, text })),
+  enllacosAfegits: MENU_ENTRADES.map(([href]) => ({ href, text: '' })),
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, MENU_MOBIL],
   },
   pas: {
-    canvis: [MAPA_BOTO],
+    canvis: [MENU_MOBIL],
   },
 };
 
