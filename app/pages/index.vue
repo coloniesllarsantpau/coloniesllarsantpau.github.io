@@ -93,11 +93,7 @@ useHead(seoHead('/'));
   flex-direction: column;
   background: var(--color-primary);
   color: white;
-  margin-top: calc(($main-navigation-height-desktop + 1px) * -1);
-
-  @include small-screen {
-    margin-top: initial;
-  }
+  // Canvi 1 (pla 038): la foto ja no puja sota el menú; el menú queda en una franja blava, el fons de la pàgina.
 
   &__lacasa {
     display: flex;
@@ -185,10 +181,6 @@ useHead(seoHead('/'));
       display: flex;
       justify-content: center;
       z-index: 1;
-
-      @include large-screen {
-        margin-top: 160px;
-      }
     }
   }
 }

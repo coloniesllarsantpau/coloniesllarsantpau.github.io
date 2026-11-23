@@ -87,12 +87,19 @@ const LL_CATALANA = {
   capcalera: false,
 };
 
+const MENU_FRANJA = {
+  motiu: 'T4: a la portada d\'escriptori, el menú és en una franja blava i la foto comença a sota (canvi 1); la pàgina fa 161 px més',
+  rutes: ['/'],
+  mides: ['escriptori'],
+  pixels: false,
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA],
   },
   pas: {
-    canvis: [INVISIBLES, LL_CATALANA],
+    canvis: [MENU_FRANJA],
   },
 };
 
