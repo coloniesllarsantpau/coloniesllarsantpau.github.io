@@ -107,4 +107,34 @@ $themes: (
 
 .theme-llarsantpau {
   background-color: var(--color-primary);
+  // Color del contorn de focus segons el fons (pla 038): groc clar sobre blau i verd, tinta sobre vermell i groc.
+  --focus-color: #{$yellow-light};
+}
+
+.theme-llarsantpau--red,
+.theme-llarsantpau--yellow {
+  --focus-color: #{$ink};
+}
+
+// Focus visible a tot arreu, només amb el teclat (pla 038).
+:focus-visible {
+  outline: 3px solid var(--focus-color, #{$ink});
+  outline-offset: 2px;
+}
+
+// Enllaç «Salta al contingut» (pla 038): fora de la pantalla fins que té el focus, i llavors a dalt a l'esquerra, damunt
+// del menú.
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: $ink;
+  color: white;
+  transform: translateY(-120%);
+
+  &:focus {
+    transform: none;
+  }
 }

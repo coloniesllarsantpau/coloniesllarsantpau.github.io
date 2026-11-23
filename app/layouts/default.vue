@@ -1,9 +1,10 @@
 <template>
   <main class="main theme-llarsantpau" :class="containerClass.map((classItem) => 'theme-llarsantpau--' + classItem)">
+    <a class="skip-link" href="#contingut">Salta al contingut</a>
     <MainNavigation v-slot="{ closeNavigation }">
       <MainNavigationItem v-for="item in navigationItems" :key="item.url" :item="item" @click="closeNavigation" />
     </MainNavigation>
-    <section class="main-section">
+    <section id="contingut" class="main-section" tabindex="-1">
       <slot />
       <footer class="footer">
         <section class="content links">
@@ -89,6 +90,8 @@ const containerClass = computed(() => {
   min-height: 100vh;
 
   .main-section {
+    // Rep el focus amb «Salta al contingut»: sense contorn, que envoltaria tota la pàgina.
+    outline: none;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -105,6 +108,8 @@ const containerClass = computed(() => {
     flex-direction: column;
     background-color: $brown-base;
     color: white;
+    // Sobre el marró, el contorn de focus va en tinta (5,81:1); el text continua blanc (el canvi 6 queda descartat).
+    --focus-color: #{$ink};
 
     &-logo {
       max-width: 150px;

@@ -64,9 +64,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Llar Sant Pau',
-      // El mateix lang="en" que té la web publicada (venia del manifest PWA): amb "ca" Chromium tria una altra
-      // tipografia de reserva per a la «·» de «Col·laboradors» i el menú canvia d'amplada.
-      htmlAttrs: { lang: 'en' },
+      // Català (pla 038). Abans era "en" perquè, amb "ca", Chromium triava una altra tipografia de reserva per a la «·»;
+      // Atkinson Hyperlegible Next i Fraunces ja tenen la «·».
+      htmlAttrs: { lang: 'ca' },
       meta: [
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },

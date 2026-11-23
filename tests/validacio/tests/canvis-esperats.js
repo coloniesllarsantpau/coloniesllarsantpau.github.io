@@ -72,12 +72,27 @@ const TIPOGRAFIES = {
   peu: false,
 };
 
+const INVISIBLES = {
+  motiu:
+    'T3: lang="ca", enllaç «Salta al contingut» (fora de la pantalla fins que té el focus) i contorn de focus; no es veu sense teclat',
+  textAfegit: ['Salta al contingut'],
+  enllacosAfegits: [{ href: '#contingut', text: 'Salta al contingut' }],
+};
+
+// Amb lang="ca", Atkinson aplica la forma catalana de la «l·l» (punt volat més estret): «COL·LABORADORS» fa 4 px menys i
+// el menú d'escriptori es desplaça 2 px. El menú mòbil és fora de la pantalla.
+const LL_CATALANA = {
+  motiu: 'T3: forma catalana de la «l·l» amb lang="ca" a «COL·LABORADORS»: el menú d\'escriptori es desplaça 2 px',
+  mides: ['escriptori'],
+  capcalera: false,
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA],
   },
   pas: {
-    canvis: [TIPOGRAFIES],
+    canvis: [INVISIBLES, LL_CATALANA],
   },
 };
 

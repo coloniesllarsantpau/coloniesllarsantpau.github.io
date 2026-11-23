@@ -58,6 +58,8 @@ const closeMenu = () => {
     height: 4rem;
     background: black;
     color: white;
+    // La barra i el panell del mòbil són foscos a totes les rutes: focus en groc clar.
+    --focus-color: #{$yellow-light};
     justify-content: start;
 
     .navigation-links {

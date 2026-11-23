@@ -12,6 +12,13 @@ $green-base: #325b45;
 $red-base: #e06c52;
 $brown-base: #b19f72;
 
+// Variants accessibles de la proposta de disseny (pla 038; tokens.json de la documentació, només amb la lluminositat
+// canviada): tinta (blau fosc) per al text i el focus sobre fons clars, groc clar per al ressalt i el focus sobre fons
+// foscos, i el vel per als títols damunt de les fotos.
+$ink: #181c64;
+$yellow-light: #f2c044;
+$photo-veil: rgba(24, 28, 100, 0.55);
+
 // $color-accent: $pink-light;
 
 $status-color-indicator-positive: #4bd28f;
