@@ -1,0 +1,92 @@
+// Canvis volguts respecte de la referència, cadascun amb el motiu. Els fan servir visual, layout, text, enllacos,
+// espais i fitxers: un element declarat aquí s'amaga (o es treu) a totes dues bandes abans de comparar, i qualsevol
+// altra diferència fa fallar la prova.
+//
+// Dos conjunts, segons contra què es valida (scripts/valida.sh):
+// - `gh-pages`: contra la web publicada del 2023 (origin/gh-pages, per defecte). És la suma de tots els canvis.
+// - `pas`: contra la sortida del pas anterior (VALIDA_REF_DIR). Només el canvi del pas en curs: cada pas el substitueix.
+//
+// Camps d'una entrada (tots opcionals llevat de `motiu`):
+// - `rutes`: llista de rutes o '*' (per defecte, '*'); `mides`: ['mobil'] o ['escriptori'] (per defecte, totes dues).
+// - `amaga`: selectors que s'amaguen a visual i layout, i que es treuen del DOM a text i enllacos.
+// - `pixels: false`: la pàgina sencera no es compara píxel a píxel (visual.spec.js), perquè canvia tota; es desen
+//   les dues captures com a adjunts. `capcalera: false` i `peu: false`: el mateix per a layout.spec.js.
+// - `textAfegit`, `textTret`: línies de text que només són a la web nova o a la referència.
+// - `enllacosAfegits`, `enllacosTrets`: enllaços ({ href, text }) que només són a la web nova o a la referència.
+//
+// `FITXERS` són els fitxers públics que poden ser diferents d'origin/gh-pages, amb el motiu. fitxers.spec.js i
+// sw-retirada.spec.js comparen sempre amb origin/gh-pages (.referencia/), també en mode `pas`.
+
+const HTML_SHELL =
+  'HTML generat pel build: enllaça els actius de _nuxt/ i el text es compara a text.spec.js i les metadades (títol, descripció, canonical, Open Graph i JSON-LD) a seo.spec.js';
+const NO_METADATA = "sense les metadades EXIF/XMP (càmera, sèrie de l'objectiu); els píxels són idèntics";
+
+const FITXERS = {
+  '200.html': HTML_SHELL,
+  'index.html': HTML_SHELL,
+  'lacasa/index.html': HTML_SHELL,
+  'serveis/index.html': HTML_SHELL,
+  'excursions/index.html': HTML_SHELL,
+  'fotos/index.html': HTML_SHELL,
+  'collaboradors/index.html': HTML_SHELL,
+  'contacte/index.html': HTML_SHELL,
+  'robots.txt': 'fitxer nou: permet tot i apunta al sitemap; el cobreix seo.spec.js',
+  'sitemap.xml': 'fitxer nou: les 7 URL canòniques; el cobreix seo.spec.js',
+  'compartir/llar-sant-pau.jpg': 'fitxer nou: imatge per compartir en xarxes (1200x630); la cobreix seo.spec.js',
+  'photos/Llar_Sant_Pau_Bany_Habitacio.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Bany_Habitacio_26.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Bany_Habitacio_Minusvalids.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Bany_Infermeria.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Banys_Noies.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Sala_Primer_Pis.webp': NO_METADATA,
+  'photos/Llar_Sant_Pau_Sala_Segon_Pis.webp': NO_METADATA,
+  'photos/map.png': NO_METADATA,
+};
+
+const CONJUNTS = {
+  'gh-pages': {
+    canvis: [],
+  },
+  pas: {
+    canvis: [],
+  },
+};
+
+const NOM = process.env.CANVIS_ESPERATS || 'gh-pages';
+if (!CONJUNTS[NOM]) throw new Error(`CANVIS_ESPERATS desconegut: ${NOM}`);
+const conjunt = CONJUNTS[NOM];
+
+function aplica(entrada, route, project) {
+  const rutes = entrada.rutes || '*';
+  if (rutes !== '*' && !rutes.includes(route)) return false;
+  if (entrada.mides && !entrada.mides.includes(project)) return false;
+  return true;
+}
+
+// Canvis que valen per a una ruta i una mida (`mobil` o `escriptori`, el nom del projecte de Playwright).
+function canvisPer(route, project) {
+  const entrades = conjunt.canvis.filter((entrada) => aplica(entrada, route, project));
+  return {
+    motius: entrades.map((entrada) => entrada.motiu),
+    amaga: entrades.flatMap((entrada) => entrada.amaga || []),
+    pixels: entrades.every((entrada) => entrada.pixels !== false),
+    capcalera: entrades.every((entrada) => entrada.capcalera !== false),
+    peu: entrades.every((entrada) => entrada.peu !== false),
+    textAfegit: entrades.flatMap((entrada) => entrada.textAfegit || []),
+    textTret: entrades.flatMap((entrada) => entrada.textTret || []),
+    enllacosAfegits: entrades.flatMap((entrada) => entrada.enllacosAfegits || []),
+    enllacosTrets: entrades.flatMap((entrada) => entrada.enllacosTrets || []),
+  };
+}
+
+// Amaga (o treu del DOM, amb `remove`) els elements declarats, igual a la web i a la referència.
+async function amagaCanvis(page, selectors, { remove = false } = {}) {
+  if (!selectors.length) return;
+  if (remove) {
+    await page.evaluate((list) => list.forEach((sel) => document.querySelectorAll(sel).forEach((el) => el.remove())), selectors);
+  } else {
+    await page.addStyleTag({ content: `${selectors.join(', ')} { visibility: hidden !important; }` });
+  }
+}
+
+module.exports = { NOM, fitxers: FITXERS, canvisPer, amagaCanvis };

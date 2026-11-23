@@ -47,6 +47,22 @@ extract_reference() {
   git archive "$REFERENCE_BRANCH" | tar -x -C .referencia
 }
 
+# Pla 038: amb VALIDA_REF_DIR=<carpeta amb una sortida de docs/>, les comparacions de pàgines (visual, layout, text,
+# enllacos, espais, fotos i url) es fan contra aquella sortida, amb els canvis esperats del conjunt `pas` de
+# tests/validacio/tests/canvis-esperats.js. fitxers i sw-retirada continuen comparant amb origin/gh-pages.
+prepare_step_reference() {
+  rm -rf .referencia-pas .captures-validacio
+  mkdir .referencia-pas .captures-validacio
+  if [ -n "${VALIDA_REF_DIR:-}" ]; then
+    [ -f "$VALIDA_REF_DIR/index.html" ] || fail "VALIDA_REF_DIR no és una sortida de docs/: $VALIDA_REF_DIR"
+    echo "==> Referència de les pàgines: $VALIDA_REF_DIR (canvis esperats: pas)"
+    cp -a "$VALIDA_REF_DIR/." .referencia-pas/
+    export REF_URL=http://referencia-pas CANVIS_ESPERATS=pas
+  else
+    export REF_URL=http://referencia CANVIS_ESPERATS=gh-pages
+  fi
+}
+
 run_browser_tests() {
   echo "==> Proves amb Playwright"
   export HOST_UID=$(id -u) HOST_GID=$(id -g)
@@ -59,5 +75,6 @@ run_browser_tests() {
 [ "${VALIDA_SKIP_BUILD:-0}" = "1" ] || build
 check_output
 extract_reference
+prepare_step_reference
 run_browser_tests
 echo "OK: validació correcta"

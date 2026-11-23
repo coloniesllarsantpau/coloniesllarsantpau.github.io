@@ -67,4 +67,16 @@ async function openContext(browser, testInfo, baseURL) {
 const CURRENT_DIR = '/fitxers/nova';
 const REFERENCE_DIR = '/fitxers/referencia';
 
-module.exports = { CURRENT_DIR, REFERENCE_DIR, watchPage, loadEverything, hideContactData, openContext, REF_URL, PIXEL_THRESHOLD, MAX_DIFFERENT_RATIO };
+// Captures per a la revisió visual (pla 038): si hi ha CAPTURES_DIR (muntat a docker-compose.yml), les proves hi desen
+// les captures dels canvis esperats, que no es comparen píxel a píxel.
+function saveCapture(testInfo, name, buffer) {
+  const dir = process.env.CAPTURES_DIR;
+  if (!dir) return;
+  const fs = require('fs');
+  const path = require('path');
+  const file = path.join(dir, testInfo.project.name, `${name.replace(/[^a-z0-9-]+/gi, '_')}.png`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, buffer);
+}
+
+module.exports = { saveCapture, CURRENT_DIR, REFERENCE_DIR, watchPage, loadEverything, hideContactData, openContext, REF_URL, PIXEL_THRESHOLD, MAX_DIFFERENT_RATIO };

@@ -34,6 +34,14 @@ services:
       - ./tests/validacio/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     profiles: ['validacio']
 
+  # Sortida del pas anterior (pla 038): scripts/valida.sh amb VALIDA_REF_DIR la copia a .referencia-pas/.
+  referencia-pas:
+    image: nginx:alpine
+    volumes:
+      - ./.referencia-pas:/usr/share/nginx/html:ro
+      - ./tests/validacio/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    profiles: ['validacio']
+
   playwright:
     image: mcr.microsoft.com/playwright:v1.49.1-jammy
     user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
@@ -41,15 +49,20 @@ services:
     environment:
       HOME: /tmp
       BASE_URL: http://pages
-      REF_URL: http://referencia
+      # Amb VALIDA_REF_DIR, les comparacions de pàgines es fan contra el pas anterior (http://referencia-pas).
+      REF_URL: ${REF_URL:-http://referencia}
+      CANVIS_ESPERATS: ${CANVIS_ESPERATS:-gh-pages}
+      CAPTURES_DIR: /captures
     volumes:
       - ./tests/validacio:/work:ro
       # Per a la comparació de fitxers públics (fitxers.spec.js).
       - ./docs:/fitxers/nova:ro
       - ./.referencia:/fitxers/referencia:ro
+      - ./.captures-validacio:/captures
     depends_on:
       - pages
       - referencia
+      - referencia-pas
     # Es treballa en una còpia dins del contenidor: tests/validacio/ es munta només de lectura i el seu
     # node_modules no queda dins del repo.
     command: sh -c "cp -r /work /tmp/validacio && cd /tmp/validacio && npm ci && npx playwright test"

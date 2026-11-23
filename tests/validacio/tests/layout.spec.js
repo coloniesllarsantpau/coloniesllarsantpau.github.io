@@ -2,7 +2,8 @@ const { test, expect } = require('@playwright/test');
 const { PNG } = require('pngjs');
 const pixelmatch = require('pixelmatch');
 const routes = require('./routes');
-const { loadEverything, hideContactData, PIXEL_THRESHOLD, MAX_DIFFERENT_RATIO } = require('./helpers');
+const { loadEverything, hideContactData, saveCapture, PIXEL_THRESHOLD, MAX_DIFFERENT_RATIO } = require('./helpers');
+const { canvisPer, amagaCanvis } = require('./canvis-esperats');
 
 // Només la capçalera (menú) i el peu del layout, amb el contingut de les pàgines amagat; la pàgina
 // sencera es compara a visual.spec.js.
@@ -25,7 +26,7 @@ function cropHeight(png, height, align) {
   return cropped;
 }
 
-async function capture(browser, contextOptions, url) {
+async function capture(browser, contextOptions, url, hidden) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   await page.goto(url);
@@ -35,6 +36,7 @@ async function capture(browser, contextOptions, url) {
   // posició fraccionària que li dona l'alçada del contingut de la referència canvia l'antialiasing.
   await page.addStyleTag({ content: '.main-section > :not(footer) { display: none !important; }' });
   await hideContactData(page);
+  await amagaCanvis(page, hidden);
   const result = {};
   for (const [name, { selector }] of Object.entries(parts)) {
     const png = await page.locator(selector).first().screenshot({ animations: 'disabled', caret: 'hide' });
@@ -54,14 +56,23 @@ for (const route of routes) {
       reducedMotion: 'reduce',
       locale: 'ca-ES',
     };
-    const current = await capture(browser, options, new URL(route, baseURL).href);
-    const reference = await capture(browser, options, new URL(route, refURL).href);
+    const canvis = canvisPer(route, testInfo.project.name);
+    const current = await capture(browser, options, new URL(route, baseURL).href, canvis.amaga);
+    const reference = await capture(browser, options, new URL(route, refURL).href, canvis.amaga);
+    const compared = { capcalera: canvis.capcalera, peu: canvis.peu };
 
     // A l'escriptori de la portada el menú se superposa a la foto del contingut, que aquí és amagat.
     const desktop = options.viewport.width >= 1024;
 
     for (const [name, { align }] of Object.entries(parts)) {
       if (name === 'capcalera' && desktop && route === '/') continue;
+      // Canvi volgut de tota la part (canvis-esperats.js): no es compara, però es desen les captures.
+      if (!compared[name]) {
+        testInfo.annotations.push({ type: `canvi esperat (${name})`, description: canvis.motius.join(' | ') });
+        saveCapture(testInfo, `layout${route}-${name}-nova`, PNG.sync.write(current[name]));
+        saveCapture(testInfo, `layout${route}-${name}-referencia`, PNG.sync.write(reference[name]));
+        continue;
+      }
 
       expect(current[name].width, `amplada de ${name}`).toBe(reference[name].width);
       expect(
