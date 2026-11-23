@@ -76,3 +76,18 @@ test('canvi 4: les paraules ressaltades són de groc clar, amb 4,5:1 sobre el bl
   await page.waitForLoadState('networkidle');
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('main')).getPropertyValue('--color-secondary').trim())).toBe('#e3b130');
 });
+
+test('canvi 5: el mapa és un enllaç de text a Google Maps, de 44 px o més, sense la imatge', async ({ page, request }) => {
+  await openHome(page);
+  const link = page.getByRole('link', { name: 'Obre la ubicació a Google Maps' });
+  await expect(link).toHaveAttribute(
+    'href',
+    'https://www.google.com/maps/place/Casa+de+col%C3%B2nies+Llar+Sant+Pau/@42.2617445,2.3719776,15z/data=!4m9!3m8!1s0x12a549655a85b9c9:0xd212c5fa84cb4d3b!5m2!4m1!1i2!8m2!3d42.2617445!4d2.3719776!16s%2Fg%2F11b6hqf97h',
+  );
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener');
+  const box = await link.boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(await page.locator('img[src*="map.png"]').count()).toBe(0);
+  expect((await request.get('/photos/map.png')).status()).toBe(404);
+});

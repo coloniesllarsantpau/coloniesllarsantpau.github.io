@@ -13,7 +13,8 @@ const BLOCKS = [
   '.homepage__lacasa > :nth-child(2)',
   '.homepage__lacasa > :nth-child(3)',
   '.homepage__lacasa > h2',
-  '.homepage a[href*="google.com/maps"]',
+  // El bloc del mapa: el contenidor del botó (pla 038, T7) o, a la referència, l'enllaç amb la imatge.
+  '.homepage__map, .homepage a[href*="google.com/maps"]',
   'footer',
 ];
 

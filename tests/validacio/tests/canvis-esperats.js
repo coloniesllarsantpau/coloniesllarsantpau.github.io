@@ -40,7 +40,8 @@ const FITXERS = {
   'photos/Llar_Sant_Pau_Banys_Noies.webp': NO_METADATA,
   'photos/Llar_Sant_Pau_Sala_Primer_Pis.webp': NO_METADATA,
   'photos/Llar_Sant_Pau_Sala_Segon_Pis.webp': NO_METADATA,
-  'photos/map.png': NO_METADATA,
+  'photos/map.png':
+    'retirada (pla 038, T7): captura de Google Maps amb preus d\'altres allotjaments; a la portada hi ha un enllaç de text',
   ...Object.fromEntries(
     [
       'Aeonik-Medium.otf',
@@ -106,12 +107,23 @@ const GROC_CLAR = {
   amaga: ['.homepage strong.color-secondary'],
 };
 
+const MAPA_URL =
+  'https://www.google.com/maps/place/Casa+de+col%C3%B2nies+Llar+Sant+Pau/@42.2617445,2.3719776,15z/data=!4m9!3m8!1s0x12a549655a85b9c9:0xd212c5fa84cb4d3b!5m2!4m1!1i2!8m2!3d42.2617445!4d2.3719776!16s%2Fg%2F11b6hqf97h';
+const MAPA_BOTO = {
+  motiu: 'T7: la imatge del mapa passa a ser un botó, «Obre la ubicació a Google Maps» (canvi 5); la portada fa menys alçada',
+  rutes: ['/'],
+  pixels: false,
+  textAfegit: ['Obre la ubicació a Google Maps'],
+  enllacosTrets: [{ href: MAPA_URL, text: '' }],
+  enllacosAfegits: [{ href: MAPA_URL, text: 'Obre la ubicació a Google Maps' }],
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO],
   },
   pas: {
-    canvis: [GROC_CLAR],
+    canvis: [MAPA_BOTO],
   },
 };
 

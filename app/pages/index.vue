@@ -55,12 +55,21 @@
         <h2 class="on-som">{{ home.whereWeAre }}</h2>
       </section>
     </div>
-    <a :href="home.mapUrl" target="_blank">
-      <img
-        src="/photos/map.png"
-        alt="Mapa amb la ubicació de la casa de colònies Llar Sant Pau a Sant Pau de Segúries"
-      />
-    </a>
+    <!-- Canvi 5 (pla 038): un enllaç amb aspecte de botó en lloc de la captura de Google Maps (map.png). -->
+    <div class="homepage__map content content--mq">
+      <a class="homepage__map-link" :href="home.mapUrl" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M12 2.5c-3.9 0-7 3-7 6.9 0 5.1 7 12.1 7 12.1s7-7 7-12.1c0-3.9-3.1-6.9-7-6.9z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle cx="12" cy="9.5" r="2.6" fill="currentColor" />
+        </svg>
+        <span>{{ home.mapLinkText }}</span>
+      </a>
+    </div>
   </section>
 </template>
 
@@ -155,6 +164,41 @@ useHead(seoHead('/'));
       bottom: 0;
       left: 1rem;
     }
+  }
+}
+
+// Canvi 5 (pla 038): botó del mapa, alineat a l'esquerra com «On som?». Sense marge de més a sobre (l'espai fins a
+// «On som?» és el mateix que hi havia fins al mapa) i amb una mica d'aire fins al peu.
+.homepage__map {
+  justify-content: flex-start;
+  padding-top: 0;
+  padding-bottom: 2rem;
+}
+
+.homepage__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid white;
+  border-radius: 2rem;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 600;
+
+  @include small-screen {
+    font-size: 1.125rem;
+  }
+
+  &:hover {
+    background: $ink;
+  }
+
+  svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 
