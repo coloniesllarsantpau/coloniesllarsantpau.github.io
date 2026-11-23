@@ -158,6 +158,11 @@ useHead(seoHead('/'));
   }
 }
 
+// Canvi 4 (pla 038): les paraules ressaltades de la portada en groc clar (4,54:1 sobre el blau, abans 3,88:1).
+.homepage :deep(.color-secondary) {
+  color: $yellow-light;
+}
+
 // Mides del carrusel d'abans (hooper): contenidor amb la diapositiva a tota l'amplada.
 .slider {
   position: relative;

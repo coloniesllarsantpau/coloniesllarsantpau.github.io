@@ -64,3 +64,15 @@ test('canvi 2: el títol «Llar Sant Pau» porta una franja i el pitjor píxel d
   expect(box.y).toBeGreaterThanOrEqual(photo.y);
   expect(box.y + box.height).toBeLessThanOrEqual(photo.y + photo.height);
 });
+
+test('canvi 4: les paraules ressaltades són de groc clar, amb 4,5:1 sobre el blau', async ({ page }) => {
+  await openHome(page);
+  const highlighted = page.locator('.homepage strong.color-secondary');
+  await expect(highlighted).toHaveText(['cuina casolana amb productes de proximitat']);
+  expect(await highlighted.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(242, 192, 68)');
+  expect(contrast([242, 192, 68], [63, 77, 153])).toBeGreaterThanOrEqual(4.5);
+  // Només a la portada: el menú i /lacasa/ (també blava) mantenen el groc de la casa.
+  await page.goto('/lacasa/');
+  await page.waitForLoadState('networkidle');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('main')).getPropertyValue('--color-secondary').trim())).toBe('#e3b130');
+});

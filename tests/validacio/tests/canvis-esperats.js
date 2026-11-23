@@ -100,12 +100,18 @@ const TITOL_FRANJA = {
   amaga: ['.homepage .slider'],
 };
 
+const GROC_CLAR = {
+  motiu: 'T6: les paraules ressaltades de la portada en groc clar #f2c044 (canvi 4)',
+  rutes: ['/'],
+  amaga: ['.homepage strong.color-secondary'],
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR],
   },
   pas: {
-    canvis: [TITOL_FRANJA],
+    canvis: [GROC_CLAR],
   },
 };
 
