@@ -181,6 +181,16 @@ useHead(seoHead('/'));
       display: flex;
       justify-content: center;
       z-index: 1;
+
+      // Canvi 2 (pla 038): franja de tinta al 55 % darrere del nom, perquè el blanc es llegeixi sobre les parts clares de
+      // la foto, i el nom un 20 % més petit. La caixa del text de Fraunces queda dins de la franja.
+      :deep(h1) {
+        padding: 0.2em 0.35em;
+        background: $photo-veil;
+        font-size: 0.8em;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
     }
   }
 }

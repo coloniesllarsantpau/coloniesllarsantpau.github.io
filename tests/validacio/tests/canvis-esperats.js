@@ -94,12 +94,18 @@ const MENU_FRANJA = {
   pixels: false,
 };
 
+const TITOL_FRANJA = {
+  motiu: 'T5: franja de tinta al 55 % darrere de «Llar Sant Pau», i el nom un 20 % més petit (canvi 2)',
+  rutes: ['/'],
+  amaga: ['.homepage .slider'],
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA],
   },
   pas: {
-    canvis: [MENU_FRANJA],
+    canvis: [TITOL_FRANJA],
   },
 };
 

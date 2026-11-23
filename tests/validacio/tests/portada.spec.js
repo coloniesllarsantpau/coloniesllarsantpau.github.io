@@ -25,3 +25,42 @@ test('canvi 1: a l’escriptori, el menú és en una franja blava i la foto come
   // Fons de la franja, en un punt sense text: el blau de la casa.
   expect(await pixel(page, 20, Math.round(menu.y + menu.height / 2))).toBe('rgb(63, 77, 153)');
 });
+
+// Contrast WCAG entre dos colors [r, g, b].
+function contrast(a, b) {
+  const lum = (c) =>
+    c
+      .map((v) => v / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+
+test('canvi 2: el títol «Llar Sant Pau» porta una franja i el pitjor píxel de sota fa 3:1 amb el blanc', async ({ page }, testInfo) => {
+  const { PNG } = require('pngjs');
+  await openHome(page);
+  const title = page.locator('.slide__title h1');
+  await expect(title).toHaveText('Llar Sant Pau');
+  expect(await title.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(24, 28, 100, 0.55)');
+  // Es treu el text i es mira cada píxel de la franja: el text és gran (3:1).
+  await title.evaluate((el) => (el.style.color = 'transparent'));
+  const png = PNG.sync.read(await title.screenshot({ animations: 'disabled' }));
+  // Es deixen 2 px a cada vora: la caixa té mides fraccionàries i la captura n'inclou un tros de foto.
+  let worst = Infinity;
+  for (let y = 2; y < png.height - 2; y++) {
+    for (let x = 2; x < png.width - 2; x++) {
+      const i = (y * png.width + x) * 4;
+      worst = Math.min(worst, contrast([png.data[i], png.data[i + 1], png.data[i + 2]], [255, 255, 255]));
+    }
+  }
+  testInfo.annotations.push({ type: 'contrast', description: worst.toFixed(2) });
+  expect(worst, 'contrast del pitjor píxel').toBeGreaterThanOrEqual(3);
+  // Dins de la foto i sense sortir de la pantalla.
+  const box = await title.boundingBox();
+  const photo = await page.locator('.homepage .slider').boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  expect(box.y).toBeGreaterThanOrEqual(photo.y);
+  expect(box.y + box.height).toBeLessThanOrEqual(photo.y + photo.height);
+});
