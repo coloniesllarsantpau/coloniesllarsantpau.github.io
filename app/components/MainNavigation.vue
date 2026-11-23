@@ -165,6 +165,9 @@ onBeforeUnmount(() => {
       justify-content: center;
       right: 100%;
       visibility: hidden;
+      // Sobre el blau del panell, l'entrada activa i la del ratolí en groc clar a totes les rutes: el color secundari
+      // de les rutes vermelles i grogues és el blau i no es veuria.
+      --color-secondary: #{$yellow-light};
       transition:
         right 0.5s,
         visibility 0s linear 0.5s;

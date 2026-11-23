@@ -46,6 +46,12 @@ for (const route of routes) {
     }
     expect([...visited].sort()).toEqual(['/', '/collaboradors', '/contacte', '/excursions', '/fotos', '/lacasa', '/serveis']);
 
+    // L'entrada de la ruta actual es veu sobre el blau: groc clar a totes les rutes.
+    if (route !== '/') {
+      const active = panel.locator(`a[href="${route.replace(/\/$/, '')}"] .main-navigation-item__content`);
+      expect(await active.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(242, 192, 68)');
+    }
+
     // Escape tanca i torna el focus al botó.
     await page.keyboard.press('Escape');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
