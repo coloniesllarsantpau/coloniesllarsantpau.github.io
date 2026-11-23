@@ -1,14 +1,17 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Fraunces per als títols i Atkinson Hyperlegible Next per al text (pla 038; @font-face a _fonts.scss). */
 @theme {
-  --font-titles: 'QueensTrial', sans-serif;
-  --font-footer: 'QueensVarTrial', sans-serif;
-  --font-sans: 'Aeonik', sans;
-  --font-mono: 'Poppins', sans;
+  --font-titles: 'Fraunces', Georgia, serif;
+  --font-footer: 'Fraunces', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  /* 500: Atkinson a 500 fa la mateixa amplada que Aeonik Medium (a 600 és un 2 % més ample i canvien els salts de línia). */
+  --font-weight-medium: 500;
 }
 
-/* `font-medium` també fixa el pes 500; la família AeonikMedium s'hi afegeix com feia Tailwind 3. */
+/* `font-medium` fixa el pes (500) i, com abans amb AeonikMedium, la família del text. */
 @utility font-medium {
-  font-family: 'AeonikMedium', sans;
+  font-family: var(--font-sans);
 }

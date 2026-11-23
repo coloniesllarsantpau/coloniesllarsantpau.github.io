@@ -41,14 +41,43 @@ const FITXERS = {
   'photos/Llar_Sant_Pau_Sala_Primer_Pis.webp': NO_METADATA,
   'photos/Llar_Sant_Pau_Sala_Segon_Pis.webp': NO_METADATA,
   'photos/map.png': NO_METADATA,
+  ...Object.fromEntries(
+    [
+      'Aeonik-Medium.otf',
+      'Aeonik-MediumItalic.otf',
+      'Aeonik-Regular.otf',
+      'Aeonik-RegularItalic.otf',
+      'Poppins-Medium.ttf',
+      'Poppins-Regular.ttf',
+      'QueensTrial-Medium.ttf',
+      'QueensTrial-MediumItalic.ttf',
+      'QueensTrial-Regular.ttf',
+      'QueensVarItalicTrial.ttf',
+      'QueensVarTrial.ttf',
+    ].map((file) => [`fonts/${file}`, 'tipografia retirada (pla 038, T2): versió de prova o comercial, sense llicència per a la web']),
+  ),
+  'fonts/fraunces/Fraunces-wght.woff2': 'tipografia nova dels títols (OFL, pla 038, T2); la cobreix tipografies.spec.js',
+  'fonts/fraunces/Fraunces-Italic-wght.woff2': 'cursiva de la tipografia dels títols (OFL, pla 038, T2)',
+  'fonts/fraunces/OFL.txt': 'llicència de Fraunces, que l\'OFL demana distribuir amb la tipografia',
+  'fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-wght.woff2':
+    'tipografia nova del text (OFL, pla 038, T2); la cobreix tipografies.spec.js',
+  'fonts/atkinson-hyperlegible-next/OFL.txt': 'llicència d\'Atkinson Hyperlegible Next, que l\'OFL demana distribuir amb la tipografia',
+};
+
+// Canvis de cada pas del pla 038, per reaprofitar-los als dos conjunts.
+const TIPOGRAFIES = {
+  motiu: 'T2: Fraunces als títols i Atkinson Hyperlegible Next al text, a totes les rutes (canvi 3 de la proposta)',
+  pixels: false,
+  capcalera: false,
+  peu: false,
 };
 
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [],
+    canvis: [TIPOGRAFIES],
   },
   pas: {
-    canvis: [],
+    canvis: [TIPOGRAFIES],
   },
 };
 

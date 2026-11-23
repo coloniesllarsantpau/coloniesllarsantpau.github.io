@@ -1,48 +1,42 @@
+// Tipografies lliures (SIL Open Font License 1.1), servides des de la mateixa web (pla 038). Llicències a
+// public/fonts/*/OFL.txt; origen i subconjunt a la documentació (docs/disseny/fonts/README.md).
+//
+// Mètriques ajustades perquè la maquetació no canviï: Atkinson al 97 % (a la mateixa mida fa una mica més d'amplada que
+// Aeonik a les columnes estretes de la portada i canvien els salts de línia) i amb l'alçada de línia d'Aeonik
+// (ascendent 1,0 i descendent 0,2, dividits per 0,97), i Fraunces amb l'amplada i l'alçada de línia de Queens (mida al 92 %; ascendent 0,695, descendent
+// 0,305 i interlineat 0,28, dividits per 0,92, perquè Chromium escala les mètriques amb size-adjust).
 @font-face {
-  font-family: 'Aeonik';
-  src:
-    local('Aeonik'),
-    url('/fonts/Aeonik-Regular.otf') format('opentype');
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces/Fraunces-wght.woff2') format('woff2');
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 92%;
+  ascent-override: 75.5%;
+  descent-override: 33.2%;
+  line-gap-override: 30.4%;
 }
 
 @font-face {
-  font-family: 'AeonikMedium';
-  src:
-    local('AeonikMedium'),
-    url('/fonts/Aeonik-Medium.otf') format('opentype');
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces/Fraunces-Italic-wght.woff2') format('woff2');
+  font-weight: 300 600;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 92%;
+  ascent-override: 75.5%;
+  descent-override: 33.2%;
+  line-gap-override: 30.4%;
 }
 
 @font-face {
-  font-family: 'Poppins';
-  src:
-    local('Poppins'),
-    url('/fonts/Poppins-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'PoppinsMedium';
-  src:
-    local('PoppinsMedium'),
-    url('/fonts/Poppins-Medium.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'QueensTrial';
-  src:
-    local('QueensTrial'),
-    url('/fonts/QueensTrial-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'QueensTrialMedium';
-  src:
-    local('QueensTrialMedium'),
-    url('/fonts/QueensTrial-Medium.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'QueensVarTrial';
-  src:
-    local('QueensVarTrial'),
-    url('/fonts/QueensVarTrial.ttf') format('truetype');
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-wght.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 97%;
+  ascent-override: 103.1%;
+  descent-override: 20.6%;
+  line-gap-override: 0%;
 }

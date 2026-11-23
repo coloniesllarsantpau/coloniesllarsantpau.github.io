@@ -17,6 +17,14 @@
       line-height: 2.25rem;
     }
   }
+
+  // Aeonik no tenia negreta i el navegador la simulava sense eixamplar el text; la negreta real d'Atkinson (700) és un
+  // 8 % més ampla i allargaria els blocs de text. El 600 n'és un 5 %, i l'espaiat de -0,02 em el torna a l'amplada d'abans.
+  b,
+  strong {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
 }
 
 .container {
