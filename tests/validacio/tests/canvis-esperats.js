@@ -187,7 +187,8 @@ const CONJUNTS = {
     canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112, FOTO_PANTALLA],
   },
   pas: {
-    canvis: [FOTO_PANTALLA],
+    // Pla 039: cada pas posa aquí només el seu canvi (T1: cap).
+    canvis: [],
   },
 };
 
