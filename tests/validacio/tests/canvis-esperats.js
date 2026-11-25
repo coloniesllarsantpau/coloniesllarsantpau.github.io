@@ -141,12 +141,18 @@ const MENU_MOBIL = {
   enllacosAfegits: MENU_ENTRADES.map(([href]) => ({ href, text: '' })),
 };
 
+const ON_SOM_CENTRAT = {
+  motiu: 'T7b: «On som?» i el botó del mapa centrats, amb una línia blanca a sobre, com a la proposta gràfica (canvi 5)',
+  rutes: ['/'],
+  pixels: false,
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, MENU_MOBIL],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL],
   },
   pas: {
-    canvis: [MENU_MOBIL],
+    canvis: [ON_SOM_CENTRAT],
   },
 };
 

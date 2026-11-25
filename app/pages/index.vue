@@ -109,8 +109,13 @@ useHead(seoHead('/'));
     flex-direction: column;
     gap: 1rem;
 
+    // Canvi 5 (pla 038, com a la proposta gràfica): «On som?» centrat i amb una línia blanca a sobre. Els 4rem que
+    // el separaven del text de sobre es reparteixen a banda i banda de la línia: el títol no es mou.
     h2 {
-      margin-top: 4rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid white;
+      text-align: center;
     }
 
     &-last {
@@ -167,10 +172,10 @@ useHead(seoHead('/'));
   }
 }
 
-// Canvi 5 (pla 038): botó del mapa, alineat a l'esquerra com «On som?». Sense marge de més a sobre (l'espai fins a
+// Canvi 5 (pla 038): botó del mapa, centrat sota «On som?» com a la proposta gràfica. Sense marge de més a sobre (l'espai fins a
 // «On som?» és el mateix que hi havia fins al mapa) i amb una mica d'aire fins al peu.
 .homepage__map {
-  justify-content: flex-start;
+  justify-content: center;
   padding-top: 0;
   padding-bottom: 2rem;
 }

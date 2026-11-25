@@ -91,3 +91,16 @@ test('canvi 5: el mapa és un enllaç de text a Google Maps, de 44 px o més, se
   expect(await page.locator('img[src*="map.png"]').count()).toBe(0);
   expect((await request.get('/photos/map.png')).status()).toBe(404);
 });
+
+test('canvi 5: «On som?» i el botó, centrats i amb una línia blanca a sobre, com a la proposta', async ({ page }) => {
+  await openHome(page);
+  const title = page.locator('.homepage__lacasa h2.on-som');
+  const style = await title.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { align: s.textAlign, border: `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}` };
+  });
+  expect(style).toEqual({ align: 'center', border: '1px solid rgb(255, 255, 255)' });
+  const center = page.viewportSize().width / 2;
+  const button = await page.getByRole('link', { name: 'Obre la ubicació a Google Maps' }).boundingBox();
+  expect(Math.abs(button.x + button.width / 2 - center), 'botó centrat').toBeLessThanOrEqual(2);
+});
