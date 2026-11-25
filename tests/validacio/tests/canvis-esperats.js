@@ -63,6 +63,9 @@ const FITXERS = {
   'fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-wght.woff2':
     'tipografia nova del text (OFL, pla 038, T2); la cobreix tipografies.spec.js',
   'fonts/atkinson-hyperlegible-next/OFL.txt': 'llicència d\'Atkinson Hyperlegible Next, que l\'OFL demana distribuir amb la tipografia',
+  'icons/ping-pong.svg': 'icona nova del servei «Ping-pong» (pla 039), dibuix propi; la cobreix serveis.spec.js',
+  'icons/karaoke.svg': 'icona nova del servei «Karaoke» (pla 039), dibuix propi; la cobreix serveis.spec.js',
+  'icons/sortides-guiades.svg': 'icona nova del servei «Sortides guiades» (pla 039), dibuix propi; la cobreix serveis.spec.js',
 };
 
 // Canvis de cada pas del pla 038, per reaprofitar-los als dos conjunts.
