@@ -185,13 +185,21 @@ const FOTO_PANTALLA = {
   pixels: false,
 };
 
+// Pla 039: tres serveis nous a /serveis/, amb icona pròpia. La pàgina creix una fila.
+const SERVEIS_NOUS = {
+  motiu: '039 T3: tres serveis nous a /serveis/ (Ping-pong, Karaoke i Sortides guiades); la pàgina creix una fila',
+  rutes: ['/serveis/'],
+  pixels: false,
+  textAfegit: ['Ping-pong', 'Karaoke', 'Sortides guiades'],
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112, FOTO_PANTALLA],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112, FOTO_PANTALLA, SERVEIS_NOUS],
   },
   pas: {
-    // Pla 039: cada pas posa aquí només el seu canvi (T1: cap).
-    canvis: [],
+    // Pla 039: cada pas posa aquí només el seu canvi.
+    canvis: [SERVEIS_NOUS],
   },
 };
 

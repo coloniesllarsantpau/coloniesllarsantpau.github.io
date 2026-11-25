@@ -14,4 +14,7 @@ export const services = [
   { title: 'Wifi i projector', icon: '/icons/wifi.svg' },
   { title: 'Cistella de bàsquet', icon: '/icons/basquet.svg' },
   { title: 'Equip de música', icon: '/icons/musica.svg' },
+  { title: 'Ping-pong', icon: '/icons/ping-pong.svg' },
+  { title: 'Karaoke', icon: '/icons/karaoke.svg' },
+  { title: 'Sortides guiades', icon: '/icons/sortides-guiades.svg' },
 ];
