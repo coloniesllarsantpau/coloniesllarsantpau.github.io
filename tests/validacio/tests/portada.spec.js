@@ -26,6 +26,25 @@ test('canvi 1: a l’escriptori, el menú és en una franja blava i la foto come
   expect(await pixel(page, 20, Math.round(menu.y + menu.height / 2))).toBe('rgb(63, 77, 153)');
 });
 
+// Revisió (2026-11-25): la franja del menú d'escriptori fa 112 px, com a la proposta gràfica, a totes les rutes
+// (abans, 160 px). El contingut comença just a sota i les entrades del menú hi caben senceres.
+for (const route of require('./routes')) {
+  test(`franja del menú de 112 px a ${route}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'escriptori', 'al mòbil, la barra del menú és una altra (canvi 7)');
+    await page.goto(route);
+    await loadEverything(page);
+    const menu = await page.locator('.main-navigation').boundingBox();
+    expect(menu.height, 'alçada de la franja').toBe(112);
+    const content = await page.locator('#contingut').evaluate((el) => getComputedStyle(el).paddingTop);
+    expect(content, 'el contingut comença sota la franja').toBe('112px');
+    for (const item of await page.locator('.main-navigation a').all()) {
+      const box = await item.boundingBox();
+      expect(box.y, 'entrada dins de la franja').toBeGreaterThanOrEqual(menu.y);
+      expect(box.y + box.height, 'entrada dins de la franja').toBeLessThanOrEqual(menu.y + menu.height);
+    }
+  });
+}
+
 // Contrast WCAG entre dos colors [r, g, b].
 function contrast(a, b) {
   const lum = (c) =>

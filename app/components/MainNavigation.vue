@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
   width: 100%;
   justify-content: center;
   align-items: center;
-  height: 10rem;
+  height: $main-navigation-height-desktop;
   z-index: 2;
 
   .navigation-links {

@@ -89,7 +89,7 @@ const LL_CATALANA = {
 };
 
 const MENU_FRANJA = {
-  motiu: 'T4: a la portada d\'escriptori, el menú és en una franja blava i la foto comença a sota (canvi 1); la pàgina fa 161 px més',
+  motiu: 'T4: a la portada d\'escriptori, el menú és en una franja blava i la foto comença a sota (canvi 1); la pàgina fa 161 px més (113 després de T11)',
   rutes: ['/'],
   mides: ['escriptori'],
   pixels: false,
@@ -164,12 +164,21 @@ const REVISIO_MENU = {
   textAfegit: ['MENÚ'],
 };
 
+// Revisió (2026-11-25, decisió de l'Adrià): la franja del menú d'escriptori fa 112 px a totes les rutes, com a la
+// proposta. Tot el contingut puja 48 px: la pàgina fa 48 px menys i la capçalera no es pot comparar.
+const FRANJA_112 = {
+  motiu: 'T11: la franja del menú d\'escriptori fa 112 px a totes les rutes (abans, 160 px); la pàgina fa 48 px menys',
+  mides: ['escriptori'],
+  pixels: false,
+  capcalera: false,
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112],
   },
   pas: {
-    canvis: [REVISIO_PORTADA, REVISIO_MENU],
+    canvis: [FRANJA_112],
   },
 };
 
