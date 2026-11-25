@@ -212,21 +212,35 @@ useHead(seoHead('/'));
   color: $yellow-light;
 }
 
-// Mides del carrusel d'abans (hooper): contenidor amb la diapositiva a tota l'amplada.
+// Canvi 2 (revisió, 2026-11-25): la foto no passa de l'alçada de la pantalla menys el menú, com a la maqueta
+// (85vh), perquè el nom es vegi sense desplaçar-se. Al mòbil vertical fa almenys el 55 % de la pantalla (abans, una
+// tira de 66vw on la franja del títol tapava la façana). svh: les barres del navegador del mòbil no el tapen.
 .slider {
+  --nav-height: #{$main-navigation-height-desktop};
+
   position: relative;
   width: 100%;
-  height: 1500px;
-  max-height: 66vw;
+  height: min(max(66vw, 55svh), calc(100svh - var(--nav-height)));
+
+  @include small-screen {
+    --nav-height: 4rem;
+  }
 
   .slide {
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    height: 1500px;
-    max-height: 66vw;
+    height: 100%;
     overflow: hidden;
+
+    // Retall pel centre d'interès: la façana i el campanar.
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 57% 50%;
+    }
 
     &__title {
       color: white;
@@ -246,6 +260,12 @@ useHead(seoHead('/'));
         font-size: clamp(2.5rem, 0.5rem + 9vw, 10rem);
         line-height: 1.25;
         white-space: nowrap;
+
+        // Com a la maqueta: a les pantalles més estretes, el nom es pot partir abans de sortir de la foto.
+        @media (max-width: 340px) {
+          white-space: normal;
+          text-align: center;
+        }
       }
     }
   }

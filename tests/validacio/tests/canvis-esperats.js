@@ -173,12 +173,21 @@ const FRANJA_112 = {
   capcalera: false,
 };
 
+// Revisió (2026-11-25): la foto de la portada no passa de l'alçada de la pantalla menys el menú (com a la maqueta,
+// 85vh), perquè «Llar Sant Pau» es vegi sense desplaçar-se; al mòbil vertical fa el 55 % de la pantalla. A l'escriptori
+// la portada fa menys alçada i al mòbil, més.
+const FOTO_PANTALLA = {
+  motiu: 'T12: la foto de la portada cap a la pantalla i el nom es veu sense desplaçar-se; al mòbil, la foto fa el 55 % de la pantalla',
+  rutes: ['/'],
+  pixels: false,
+};
+
 const CONJUNTS = {
   'gh-pages': {
-    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112],
+    canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112, FOTO_PANTALLA],
   },
   pas: {
-    canvis: [FRANJA_112],
+    canvis: [FOTO_PANTALLA],
   },
 };
 

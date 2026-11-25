@@ -136,3 +136,34 @@ test('revisió amb la proposta: títol a la part de baix de la foto i «On som?�
   expect(Math.abs(size - expected), `mida del títol: ${size}`).toBeLessThanOrEqual(1);
   expect(await page.locator('h2.on-som').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^Fraunces/);
 });
+
+// Revisió (2026-11-25): «Llar Sant Pau» es veu sencer sense desplaçar-se, a l'escriptori, al mòbil i en horitzontal.
+// La foto no passa de l'alçada de la pantalla menys el menú; al mòbil vertical fa entre el 50 % i el 60 % de la pantalla.
+const PANTALLES = [
+  [1920, 1080],
+  [1366, 768],
+  [1280, 720],
+  [768, 1024],
+  [375, 812],
+  [320, 568],
+  [800, 400],
+];
+for (const [width, height] of PANTALLES) {
+  test(`el títol es veu sencer sense desplaçar-se a ${width}×${height}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'escriptori', 'les mides de pantalla les posa la prova');
+    await page.setViewportSize({ width, height });
+    await openHome(page);
+    const title = await page.locator('.slide__title h1').boundingBox();
+    const photo = await page.locator('.homepage .slider').boundingBox();
+    expect(title.y + title.height, 'el títol acaba dins de la pantalla').toBeLessThanOrEqual(height);
+    expect(title.y, 'el títol és dins de la foto').toBeGreaterThanOrEqual(photo.y);
+    expect(title.y + title.height, 'el títol és dins de la foto').toBeLessThanOrEqual(photo.y + photo.height);
+    expect(title.x, 'no surt per l’esquerra').toBeGreaterThanOrEqual(0);
+    expect(title.x + title.width, 'no surt per la dreta').toBeLessThanOrEqual(width);
+    expect(photo.y + photo.height, 'la foto no passa de la pantalla').toBeLessThanOrEqual(height + 1);
+    if (height > width) {
+      expect(photo.height / height, 'foto del mòbil vertical').toBeGreaterThanOrEqual(0.5);
+      expect(photo.height / height, 'foto del mòbil vertical').toBeLessThanOrEqual(0.6);
+    }
+  });
+}
