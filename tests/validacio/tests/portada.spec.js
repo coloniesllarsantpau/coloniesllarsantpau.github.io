@@ -104,3 +104,16 @@ test('canvi 5: «On som?» i el botó, centrats i amb una línia blanca a sobre,
   const button = await page.getByRole('link', { name: 'Obre la ubicació a Google Maps' }).boundingBox();
   expect(Math.abs(button.x + button.width / 2 - center), 'botó centrat').toBeLessThanOrEqual(2);
 });
+
+test('revisió amb la proposta: títol a la part de baix de la foto i «On som?» en Fraunces', async ({ page }) => {
+  await openHome(page);
+  const title = await page.locator('.slide__title h1').boundingBox();
+  const photo = await page.locator('.homepage .slider').boundingBox();
+  // El centre del títol, a la meitat de baix de la foto.
+  expect(title.y + title.height / 2).toBeGreaterThan(photo.y + photo.height / 2);
+  const width = page.viewportSize().width;
+  const expected = Math.min(160, Math.max(40, 8 + 0.09 * width));
+  const size = await page.locator('.slide__title h1').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(Math.abs(size - expected), `mida del títol: ${size}`).toBeLessThanOrEqual(1);
+  expect(await page.locator('h2.on-som').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^Fraunces/);
+});

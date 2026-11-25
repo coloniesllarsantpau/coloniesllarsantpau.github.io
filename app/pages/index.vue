@@ -52,7 +52,7 @@
             <img src="/photos/Llar_Sant_Pau_Entorns.webp" alt="Prat i muntanyes dels entorns de la casa" />
           </template>
         </SpTextArticle>
-        <h2 class="on-som">{{ home.whereWeAre }}</h2>
+        <h2 class="on-som font-titles">{{ home.whereWeAre }}</h2>
       </section>
     </div>
     <!-- Canvi 5 (pla 038): un enllaç amb aspecte de botó en lloc de la captura de Google Maps (map.png). -->
@@ -235,13 +235,15 @@ useHead(seoHead('/'));
       display: flex;
       justify-content: center;
       z-index: 1;
+      // Canvi 2 (pla 038): com a la proposta gràfica, el nom va a la part de baix de la foto.
+      bottom: 12%;
 
-      // Canvi 2 (pla 038): franja de tinta al 55 % darrere del nom, perquè el blanc es llegeixi sobre les parts clares de
-      // la foto, i el nom un 20 % més petit. La caixa del text de Fraunces queda dins de la franja.
+      // Franja de tinta al 55 % darrere del nom, perquè el blanc es llegeixi sobre les parts clares de la foto, i el nom
+      // més petit, amb la mateixa mida que la proposta. La caixa del text de Fraunces queda dins de la franja.
       :deep(h1) {
         padding: 0.2em 0.35em;
         background: $photo-veil;
-        font-size: 0.8em;
+        font-size: clamp(2.5rem, 0.5rem + 9vw, 10rem);
         line-height: 1.25;
         white-space: nowrap;
       }

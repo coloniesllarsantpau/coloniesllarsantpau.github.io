@@ -133,7 +133,8 @@ const MENU_MOBIL = {
   mides: ['mobil'],
   pixels: false,
   capcalera: false,
-  textAfegit: ['Menú'],
+  // «Menú» amb text-transform: uppercase (innerText el dona en majúscules).
+  textAfegit: ['MENÚ'],
   // Tancat, el panell és `visibility: hidden`: les entrades ja no compten com a text visible (abans eren fora de la
   // pantalla, però «visibles» i amb parada de Tab). Els enllaços continuen al DOM amb el mateix destí.
   textTret: MENU_ENTRADES.map(([, text]) => text),
@@ -147,12 +148,28 @@ const ON_SOM_CENTRAT = {
   pixels: false,
 };
 
+// Revisió contra la proposta gràfica (2026-11-25): el títol de la portada, a baix i amb la mida de la proposta (canvi 2),
+// «On som?» en Fraunces (canvi 3) i «MENÚ» en majúscules (canvi 7).
+const REVISIO_PORTADA = {
+  motiu: 'T10: títol de la portada a baix i amb la mida de la proposta, i «On som?» en Fraunces',
+  rutes: ['/'],
+  pixels: false,
+};
+const REVISIO_MENU = {
+  motiu: 'T10: el botó del menú del mòbil diu «MENÚ» en majúscules i negreta, com a la proposta',
+  mides: ['mobil'],
+  pixels: false,
+  capcalera: false,
+  textTret: ['Menú'],
+  textAfegit: ['MENÚ'],
+};
+
 const CONJUNTS = {
   'gh-pages': {
     canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL],
   },
   pas: {
-    canvis: [ON_SOM_CENTRAT],
+    canvis: [REVISIO_PORTADA, REVISIO_MENU],
   },
 };
 

@@ -107,6 +107,10 @@ onBeforeUnmount(() => {
       border-radius: 2rem;
       color: white;
       font-size: 1.125rem;
+      // Com a la proposta gràfica: «MENÚ» en majúscules i negreta, com les entrades del menú.
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
