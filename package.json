@@ -28,5 +28,10 @@
     "lint:prettier": "prettier --check .",
     "lint": "npm run lint:js && npm run lint:prettier",
     "postinstall": "nuxt prepare"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.7"
+    }
   }
 }
