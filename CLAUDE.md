@@ -38,6 +38,14 @@ El projecte no té tests unitaris: les proves són les de `tests/validacio/`.
 - El repo és públic: no escriure detalls de vulnerabilitats ni identificadors d'avisos de seguretat.
 - Commits petits.
 
+## Dependències
+
+Les versions de `package.json` són exactes. Els canvis del `package-lock.json` es fan amb `npm install` o `npm update` dins de la imatge del build, mai a mà.
+
+- `overrides` de `tar`: `@mapbox/node-pre-gyp` 2.0.3 (l'última estable, via `nitropack` i `@vercel/nft`) encara demana `tar` `^7`, i la 7 té avisos de seguretat que es corregeixen a la 8. L'`overrides` força `tar` 8.1.7 només per a `@mapbox/node-pre-gyp`, i és l'única còpia de `tar` del lockfile.
+- Per què és segur: `@vercel/nft` només fa servir la funció `find` de `node-pre-gyp`, i `tar` només es carrega quan s'executen les ordres `install`, `package` o `testpackage`, no en importar el paquet. El build no executa mai aquestes ordres. La 8 és un mòdul ES i el Node 26 del build la pot carregar amb `require`.
+- Quan es treu: quan una versió de `@mapbox/node-pre-gyp` admeti `tar` 8, s'actualitza i se'n treu l'`overrides`.
+
 ## Validació
 
 `scripts/valida.sh` diu si la web funciona. Fa un build net amb Docker (`npm ci`, lint i generate), comprova la sortida de `docs/` (`CNAME` amb el domini, `200.html`, `index.html` de les 7 rutes, pes < 1 GB), extreu la referència i passa les proves de Playwright. Surt amb codi diferent de 0 si res falla. Tot amb Docker; no cal Node.
