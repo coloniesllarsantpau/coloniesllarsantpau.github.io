@@ -14,7 +14,9 @@
       <SpPhotoText title="Primer pis" image-url="/photos/Llar_Sant_Pau_Habitacio_28.webp">
         <template #overlay>
           <div class="thehouse__content__overlay">
-            <p>Al primer pis podem trobar una <storng>infermeria de 4 llits</storng> amb</p>
+            <!-- Era <storng> (errada): el navegador no hi aplicava cap estil i, amb el prerenderitzat (IA-1), trencava la
+                 hidratació. <span> es veu igual; posar-ho en negreta seria un canvi visible, pendent de decidir. -->
+            <p>Al primer pis podem trobar una <span>infermeria de 4 llits</span> amb</p>
             <p>
               <strong class="white">bany complert</strong>; una <strong>habitació de 4 llits</strong> amb
               <strong class="white">bany complert</strong>

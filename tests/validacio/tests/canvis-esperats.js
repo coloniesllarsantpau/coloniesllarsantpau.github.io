@@ -198,8 +198,8 @@ const CONJUNTS = {
     canvis: [TIPOGRAFIES, INVISIBLES, LL_CATALANA, MENU_FRANJA, TITOL_FRANJA, GROC_CLAR, MAPA_BOTO, ON_SOM_CENTRAT, MENU_MOBIL, FRANJA_112, FOTO_PANTALLA, SERVEIS_NOUS],
   },
   pas: {
-    // Pla 039: cada pas posa aquí només el seu canvi.
-    canvis: [SERVEIS_NOUS],
+    // Cada pas posa aquí només el seu canvi. Agents d'IA (IA-1 a IA-4): cap canvi visible.
+    canvis: [],
   },
 };
 

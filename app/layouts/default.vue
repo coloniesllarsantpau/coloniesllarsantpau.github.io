@@ -22,10 +22,10 @@
           </div>
           <div class="links__item">
             <SpText class="font-titles">Legal</SpText>
-            <NuxtLink :to="route.path">
+            <NuxtLink :to="currentPath">
               <SpText class="font-sans">Avís Legal</SpText>
             </NuxtLink>
-            <NuxtLink :to="route.path">
+            <NuxtLink :to="currentPath">
               <SpText class="font-sans">Política de cookies</SpText>
             </NuxtLink>
           </div>
@@ -75,10 +75,12 @@ const navigationItems = [
   { name: 'Contacte', url: '/contacte', containerClass: 'yellow' },
 ];
 
-// A Pages les rutes acaben en barra (/lacasa/); els elements del menú no.
+// A Pages les rutes acaben en barra (/lacasa/); els elements del menú no. Amb el prerenderitzat (IA-1), l'HTML es genera
+// a /lacasa i el navegador hi entra per /lacasa/: sense normalitzar, els enllaços no coincidirien en hidratar.
+const currentPath = computed(() => (route.path.length > 1 ? route.path.replace(/\/$/, '') : route.path));
+
 const containerClass = computed(() => {
-  const path = route.path.length > 1 ? route.path.replace(/\/$/, '') : route.path;
-  const navigationItem = navigationItems.find((item) => item.url === path);
+  const navigationItem = navigationItems.find((item) => item.url === currentPath.value);
   return navigationItem?.containerClass.split(' ') ?? [];
 });
 </script>

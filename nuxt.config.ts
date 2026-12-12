@@ -31,36 +31,37 @@ function renderTag(name: string, attributes: Record<string, string>): string {
   return `<${name}${rendered.join('')}>`;
 }
 
-// Ruta amb metadades pròpies, o undefined per al fallback (200.html).
-function seoPath(route: string): string | undefined {
-  if (route === '/200.html') return undefined;
-  if (route === '/index.html') return '/';
-  return route.length > 1 ? route.replace(/\/$/, '') : route;
-}
-
-// La web és ssr: false i l'HTML de totes les rutes és el mateix i buit: les metadades (les mateixes que fa servir
-// useHead a cada pàgina) s'injecten aquí perquè els cercadors i les xarxes que no executen JavaScript les vegin.
-// Substitueix el <title> genèric. Cal fer-ho abans de calcular la CSP: el JSON-LD és un <script> en línia.
+// Amb ssr: true (agents d'IA, IA-1) cada ruta es prerenderitza amb el seu contingut, i `useHead(seoHead('/ruta'))` de
+// cada pàgina ja escriu el títol i les metadades a l'HTML. Aquí només queda:
+// - el JSON-LD de la portada, que s'injecta abans de calcular la CSP (és un <script> en línia i en cal el hash);
+// - `200.html`, el fallback SPA que no renderitza cap pàgina: s'hi posen el títol i la descripció de la portada, sense
+//   `canonical` ni `og:url`, en lloc del <title> genèric.
 function injectSeo(html: string, route: string): string {
-  const path = seoPath(route);
-  const head = seoHead(path);
-  const tags = [
-    `<title>${escapeAttribute(head.title)}</title>`,
-    ...head.meta.map((meta) => renderTag('meta', meta)),
-    ...head.link.map((link) => renderTag('link', link)),
-  ];
-  if (path === '/') {
+  if (route === '/200.html') {
+    const head = seoHead();
+    const tags = [
+      `<title>${escapeAttribute(head.title)}</title>`,
+      ...head.meta.map((meta) => renderTag('meta', meta)),
+      ...head.link.map((link) => renderTag('link', link)),
+    ];
+    return html.replace(/<title>[\s\S]*?<\/title>/, () => tags.join(''));
+  }
+  if (route === '/' || route === '/index.html') {
     // Sense `<` dins del JSON, perquè no pugui tancar l'etiqueta.
     const json = JSON.stringify(lodgingBusinessJsonLd()).replace(/</g, '\\u003c');
-    tags.push(`<script type="application/ld+json">${json}</script>`);
+    return html.replace('</head>', () => `<script type="application/ld+json">${json}</script></head>`);
   }
-  return html.replace(/<title>[\s\S]*?<\/title>/, () => tags.join(''));
+  return html;
 }
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   modules: ['@nuxt/eslint'],
-  ssr: false,
+  // Prerenderitzat amb el contingut (IA-1): els robots que no executen JavaScript (cercadors i agents d'IA) veuen el
+  // text de cada pàgina. Abans era `ssr: false` i l'HTML de totes les rutes era el mateix i buit.
+  ssr: true,
+  // La càrrega útil va dins de l'HTML (`__NUXT_DATA__`): sense fitxers `_payload.json` nous a la sortida.
+  experimental: { payloadExtraction: false },
   app: {
     head: {
       title: 'Llar Sant Pau',
