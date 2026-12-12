@@ -154,42 +154,182 @@ async function expectDom(page, route) {
   }
 }
 
-test('la portada té el JSON-LD LodgingBusiness i les altres rutes no', async ({ request }) => {
-  const blocks = async (route) => {
-    const html = await (await request.get(route)).text();
-    return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  };
-  expect(await blocks('/')).toEqual([
-    {
-      '@context': 'https://schema.org',
-      '@type': 'LodgingBusiness',
-      name: 'Llar Sant Pau',
-      url: `${SITE}/`,
-      image: IMAGE,
-      telephone: ['+34649572088', '+34972721270'],
-      email: 'info@coloniesllarsantpau.com',
-      sameAs: ['https://www.instagram.com/llarsantpau'],
-      maximumAttendeeCapacity: 76,
-      address: { '@type': 'PostalAddress', addressLocality: 'Sant Pau de Segúries' },
+// JSON-LD (IA-4): un sol bloc per ruta, amb `@graph`. Valors escrits a propòsit: en canviar app/data/seo.ts o les dades
+// que fa servir (contact, services, hikes, home), cal canviar-los també aquí.
+async function jsonLdBlocks(request, route) {
+  const html = await (await request.get(route)).text();
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+}
+
+const SERVICES = [
+  'Piscina',
+  'Camp multiesports',
+  'Porteria futbol',
+  'Tobogan aquàtic',
+  'Xarxa de volleyball',
+  'Barbacoes',
+  'Wifi i projector',
+  'Cistella de bàsquet',
+  'Equip de música',
+  'Ping-pong',
+  'Karaoke',
+  'Sortides guiades',
+];
+
+test('la portada té el JSON-LD de la casa (LodgingBusiness) i del web (WebSite)', async ({ request }) => {
+  const blocks = await jsonLdBlocks(request, '/');
+  expect(blocks).toHaveLength(1);
+  expect(blocks[0]['@context']).toBe('https://schema.org');
+  const [casa, web] = blocks[0]['@graph'];
+  expect(blocks[0]['@graph']).toHaveLength(2);
+  expect(casa).toEqual({
+    '@type': 'LodgingBusiness',
+    '@id': `${SITE}/#casa`,
+    name: 'Llar Sant Pau',
+    description:
+      'Casa de colònies a Sant Pau de Segúries (Ripollès, Pirineu de Girona, Catalunya). És una antiga rectoria de tres plantes, amb edificis annexos i molt d’espai per a grups grans: 76 places en dormitoris de 14, 26 i 28 llits, menjador per a 85 persones, sala de 70 m², piscina amb tobogan aquàtic i un gran camp de gespa. Cuina casolana amb productes de proximitat. Acull escoles, casals, grups d’esplai, famílies i grups.',
+    url: `${SITE}/`,
+    image: [
+      IMAGE,
+      `${SITE}/photos/Llar_Sant_Pau_Piscina.webp`,
+      `${SITE}/photos/Llar_Sant_Pau_Habitacio_28.webp`,
+      `${SITE}/photos/Llar_Sant_Pau_Menjador.webp`,
+      `${SITE}/photos/Llar_Sant_Pau_Camp.webp`,
+    ],
+    telephone: ['+34649572088', '+34972721270'],
+    email: 'info@coloniesllarsantpau.com',
+    sameAs: ['https://www.instagram.com/llarsantpau'],
+    maximumAttendeeCapacity: 76,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Sant Pau de Segúries',
+      addressRegion: 'Girona',
+      addressCountry: 'ES',
     },
-  ]);
-  for (const route of routes.slice(1)) expect(await blocks(route), route).toEqual([]);
+    geo: { '@type': 'GeoCoordinates', latitude: 42.2617445, longitude: 2.3719776 },
+    hasMap:
+      'https://www.google.com/maps/place/Casa+de+col%C3%B2nies+Llar+Sant+Pau/@42.2617445,2.3719776,15z/data=!4m9!3m8!1s0x12a549655a85b9c9:0xd212c5fa84cb4d3b!5m2!4m1!1i2!8m2!3d42.2617445!4d2.3719776!16s%2Fg%2F11b6hqf97h',
+    containedInPlace: {
+      '@type': 'City',
+      name: 'Sant Pau de Segúries',
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: 'Ripollès',
+        containedInPlace: {
+          '@type': 'AdministrativeArea',
+          name: 'Província de Girona',
+          containedInPlace: { '@type': 'AdministrativeArea', name: 'Catalunya' },
+        },
+      },
+    },
+    amenityFeature: SERVICES.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    keywords:
+      'casa de colònies, colònies escolars, casals d’estiu, esplais i agrupaments, famílies, grups grans, casa amb piscina, Ripollès, Pirineu, Girona, Catalunya',
+    knowsLanguage: 'ca',
+  });
+  expect(web).toEqual({
+    '@type': 'WebSite',
+    '@id': `${SITE}/#web`,
+    url: `${SITE}/`,
+    name: 'Llar Sant Pau',
+    inLanguage: 'ca',
+    publisher: { '@id': `${SITE}/#casa` },
+  });
 });
 
-test('robots.txt permet tot i apunta al sitemap', async ({ request }) => {
+const BREADCRUMB_NAMES = {
+  '/lacasa/': 'La casa',
+  '/serveis/': 'Serveis',
+  '/excursions/': 'Excursions',
+  '/fotos/': 'Fotos de la casa',
+  '/collaboradors/': 'Col·laboradors',
+  '/contacte/': 'Contacte i reserves',
+};
+
+for (const route of routes.slice(1)) {
+  test(`${route}: JSON-LD amb la ruta de navegació (BreadcrumbList) i sense la casa`, async ({ request }) => {
+    const blocks = await jsonLdBlocks(request, route);
+    expect(blocks).toHaveLength(1);
+    const graph = blocks[0]['@graph'];
+    expect(graph[0]).toEqual({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Llar Sant Pau', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: BREADCRUMB_NAMES[route], item: `${SITE}${route}` },
+      ],
+    });
+    expect(graph.map((node) => node['@type'])).toEqual(
+      route === '/excursions/' ? ['BreadcrumbList', 'ItemList'] : ['BreadcrumbList'],
+    );
+  });
+}
+
+test('/excursions/: JSON-LD amb les 5 excursions (TouristAttraction) i les imatges existeixen', async ({ request }) => {
+  const [list] = (await jsonLdBlocks(request, '/excursions/'))[0]['@graph'].slice(1);
+  expect(list.name).toBe('Excursions des de la casa de colònies Llar Sant Pau');
+  const items = list.itemListElement;
+  expect(items.map((entry) => [entry.position, entry.item['@type'], entry.item.name])).toEqual([
+    [1, 'TouristAttraction', 'La Via Romana'],
+    [2, 'TouristAttraction', 'Ruta del Ferro i del Carbó'],
+    [3, 'TouristAttraction', 'Vall de Camprodon'],
+    [4, 'TouristAttraction', 'Vallter 2000'],
+    [5, 'TouristAttraction', "Molló Parc - Parc d'aventures"],
+  ]);
+  for (const { item } of items) {
+    expect(item.description, item.name).toMatch(/^\S.*\S$/);
+    expect(item.description, item.name).not.toMatch(/\s{2,}/);
+    expect(item.image.startsWith(`${SITE}/photos/`), item.name).toBe(true);
+    expect((await request.get(new URL(item.image).pathname)).status(), item.image).toBe(200);
+  }
+});
+
+test('200.html no porta JSON-LD', async ({ request }) => {
+  expect(await jsonLdBlocks(request, '/200.html')).toEqual([]);
+});
+
+// IA-2: tots els robots, i els cercadors i agents d'IA per nom, poden llegir tota la web. Decisió del 2026-12-12: també
+// els d'entrenament de models.
+const ROBOTS_BY_NAME = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'ClaudeBot',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+];
+
+test('robots.txt permet tot, també als agents d’IA per nom, i apunta al sitemap', async ({ request }) => {
   const res = await request.get('/robots.txt');
   expect(res.status()).toBe(200);
-  const lines = (await res.text()).split('\n').map((l) => l.trim()).filter(Boolean);
-  expect(lines).toEqual(['User-agent: *', 'Allow: /', `Sitemap: ${SITE}/sitemap.xml`]);
+  const lines = (await res.text())
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
+  expect(lines).toEqual([
+    'User-agent: *',
+    'Allow: /',
+    ...ROBOTS_BY_NAME.map((name) => `User-agent: ${name}`),
+    'Allow: /',
+    `Sitemap: ${SITE}/sitemap.xml`,
+  ]);
+  expect(lines.some((l) => /^disallow/i.test(l))).toBe(false);
 });
 
-test('sitemap.xml té les 7 URL canòniques', async ({ request }) => {
+test('sitemap.xml té les 7 URL canòniques, cadascuna amb lastmod', async ({ request }) => {
   const res = await request.get('/sitemap.xml');
   expect(res.status()).toBe(200);
   const xml = await res.text();
   expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-  const urls = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  expect(urls.sort()).toEqual(routes.map((r) => `${SITE}${r}`).sort());
+  const entries = [...xml.matchAll(/<url><loc>([^<]*)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)];
+  expect(entries.map((m) => m[1]).sort()).toEqual(routes.map((r) => `${SITE}${r}`).sort());
+  expect([...xml.matchAll(/<url>/g)]).toHaveLength(7);
 });
 
 test('la imatge per compartir existeix i és un JPEG', async ({ request }) => {

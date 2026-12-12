@@ -2,6 +2,9 @@
 // nuxt.config.ts) i per a `useHead` de cada pàgina. Si es canvia un text, cal canviar-lo també a
 // tests/validacio/tests/seo.spec.js, que té els valors escrits.
 import { contact } from './contact';
+import { hikes } from './hikes';
+import { home } from './home';
+import { services } from './services';
 
 export const SITE_URL = 'https://coloniesllarsantpau.com';
 export const SITE_NAME = 'Llar Sant Pau';
@@ -113,18 +116,140 @@ export function seoHead(path?: string): SeoHead {
   return { title: seo.title, meta, link };
 }
 
-// Dades estructurades de la portada. Només dades confirmades: sense adreça completa fins que la casa la fixi.
+// Dades estructurades (JSON-LD). Només dades confirmades i que la web ja publica: sense adreça completa fins que la casa
+// la fixi (PRO-2). La portada porta la casa (LodgingBusiness) i el web (WebSite); cada altra ruta, la seva posició
+// (BreadcrumbList), i /excursions, també la llista d'excursions. El hook `prerender:generate` de nuxt.config.ts les posa
+// a l'HTML abans de calcular la CSP. Si es canvia res, cal canviar-ho també a tests/validacio/tests/seo.spec.js.
+const BUSINESS_ID = `${SITE_URL}/#casa`;
+const WEBSITE_ID = `${SITE_URL}/#web`;
+
+// Coordenades del lloc de Google Maps que enllaça la portada (`home.mapUrl`).
+const GEO = { latitude: 42.2617445, longitude: 2.3719776 };
+
+// Descripció per als cercadors i els agents d'IA, feta amb les dades de /lacasa, /serveis i la portada.
+export const BUSINESS_DESCRIPTION =
+  'Casa de colònies a Sant Pau de Segúries (Ripollès, Pirineu de Girona, Catalunya). És una antiga rectoria de tres ' +
+  'plantes, amb edificis annexos i molt d’espai per a grups grans: 76 places en dormitoris de 14, 26 i 28 llits, ' +
+  'menjador per a 85 persones, sala de 70 m², piscina amb tobogan aquàtic i un gran camp de gespa. Cuina casolana amb ' +
+  'productes de proximitat. Acull escoles, casals, grups d’esplai, famílies i grups.';
+
+const KEYWORDS = [
+  'casa de colònies',
+  'colònies escolars',
+  'casals d’estiu',
+  'esplais i agrupaments',
+  'famílies',
+  'grups grans',
+  'casa amb piscina',
+  'Ripollès',
+  'Pirineu',
+  'Girona',
+  'Catalunya',
+];
+
+const PHOTOS = [
+  SHARE_IMAGE.path,
+  '/photos/Llar_Sant_Pau_Piscina.webp',
+  '/photos/Llar_Sant_Pau_Habitacio_28.webp',
+  '/photos/Llar_Sant_Pau_Menjador.webp',
+  '/photos/Llar_Sant_Pau_Camp.webp',
+];
+
+function absoluteUrl(path: string): string {
+  return `${SITE_URL}${encodeURI(path)}`;
+}
+
+// Sant Pau de Segúries, dins del Ripollès, de la província de Girona i de Catalunya: perquè la casa encaixi tant amb una
+// consulta pel poble com per la comarca, la província o tot Catalunya.
+const PLACE = {
+  '@type': 'City',
+  name: business.locality,
+  containedInPlace: {
+    '@type': 'AdministrativeArea',
+    name: 'Ripollès',
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: 'Província de Girona',
+      containedInPlace: { '@type': 'AdministrativeArea', name: 'Catalunya' },
+    },
+  },
+};
+
 export function lodgingBusinessJsonLd() {
   return {
-    '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
+    '@id': BUSINESS_ID,
     name: business.name,
+    description: BUSINESS_DESCRIPTION,
     url: canonicalUrl('/'),
-    image: `${SITE_URL}${SHARE_IMAGE.path}`,
+    image: PHOTOS.map(absoluteUrl),
     telephone: contact.phones.map((phone) => phone.href.replace(/^tel:/, '')),
     ...(contact.email ? { email: contact.email } : {}),
     sameAs: [business.instagram],
     maximumAttendeeCapacity: business.capacity,
-    address: { '@type': 'PostalAddress', addressLocality: business.locality },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: business.locality,
+      addressRegion: 'Girona',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', ...GEO },
+    hasMap: home.mapUrl,
+    containedInPlace: PLACE,
+    amenityFeature: services.map((service) => ({
+      '@type': 'LocationFeatureSpecification',
+      name: service.title,
+      value: true,
+    })),
+    keywords: KEYWORDS.join(', '),
+    knowsLanguage: 'ca',
   };
+}
+
+function webSiteJsonLd() {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: canonicalUrl('/'),
+    name: SITE_NAME,
+    inLanguage: 'ca',
+    publisher: { '@id': BUSINESS_ID },
+  };
+}
+
+// Nom curt de la ruta per a la ruta de navegació: la part del títol abans de « | ».
+function breadcrumbJsonLd(path: string) {
+  const name = findSeo(path).title.split(' | ')[0];
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: canonicalUrl('/') },
+      { '@type': 'ListItem', position: 2, name, item: canonicalUrl(path) },
+    ],
+  };
+}
+
+function hikesJsonLd() {
+  return {
+    '@type': 'ItemList',
+    name: 'Excursions des de la casa de colònies Llar Sant Pau',
+    itemListElement: hikes.map((hike, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'TouristAttraction',
+        name: hike.title,
+        description: hike.description.replace(/\s+/g, ' ').trim(),
+        image: absoluteUrl(hike.imageUrl),
+      },
+    })),
+  };
+}
+
+// JSON-LD d'una ruta (sense barra final, tret de la portada), en un sol bloc amb `@graph`.
+export function jsonLdFor(path: string) {
+  findSeo(path);
+  const graph: object[] = path === '/' ? [lodgingBusinessJsonLd(), webSiteJsonLd()] : [breadcrumbJsonLd(path)];
+  if (path === '/excursions') graph.push(hikesJsonLd());
+  return { '@context': 'https://schema.org', '@graph': graph };
 }

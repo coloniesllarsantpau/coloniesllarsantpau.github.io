@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
-import { lodgingBusinessJsonLd, seoHead } from './app/data/seo';
+import { jsonLdFor, seoHead } from './app/data/seo';
 
 // CSP per <meta> (Pages no deixa posar capçaleres). Els scripts en línia de Nuxt (importmap i window.__NUXT__)
 // canvien a cada build: se'n calcula el hash a l'HTML generat en lloc de permetre 'unsafe-inline'.
@@ -33,7 +33,8 @@ function renderTag(name: string, attributes: Record<string, string>): string {
 
 // Amb ssr: true (agents d'IA, IA-1) cada ruta es prerenderitza amb el seu contingut, i `useHead(seoHead('/ruta'))` de
 // cada pàgina ja escriu el títol i les metadades a l'HTML. Aquí només queda:
-// - el JSON-LD de la portada, que s'injecta abans de calcular la CSP (és un <script> en línia i en cal el hash);
+// - el JSON-LD de cada ruta (`jsonLdFor`), que s'injecta abans de calcular la CSP (és un <script> en línia i en cal el
+//   hash);
 // - `200.html`, el fallback SPA que no renderitza cap pàgina: s'hi posen el títol i la descripció de la portada, sense
 //   `canonical` ni `og:url`, en lloc del <title> genèric.
 function injectSeo(html: string, route: string): string {
@@ -46,12 +47,11 @@ function injectSeo(html: string, route: string): string {
     ];
     return html.replace(/<title>[\s\S]*?<\/title>/, () => tags.join(''));
   }
-  if (route === '/' || route === '/index.html') {
-    // Sense `<` dins del JSON, perquè no pugui tancar l'etiqueta.
-    const json = JSON.stringify(lodgingBusinessJsonLd()).replace(/</g, '\\u003c');
-    return html.replace('</head>', () => `<script type="application/ld+json">${json}</script></head>`);
-  }
-  return html;
+  // Les rutes prerenderitzades són '/' i '/lacasa', sense barra final.
+  const path = route === '/index.html' ? '/' : route.replace(/(.)\/$/, '$1');
+  // Sense `<` dins del JSON, perquè no pugui tancar l'etiqueta.
+  const json = JSON.stringify(jsonLdFor(path)).replace(/</g, '\\u003c');
+  return html.replace('</head>', () => `<script type="application/ld+json">${json}</script></head>`);
 }
 
 export default defineNuxtConfig({

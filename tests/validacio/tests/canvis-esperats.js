@@ -18,7 +18,7 @@
 // sw-retirada.spec.js comparen sempre amb origin/gh-pages (.referencia/), també en mode `pas`.
 
 const HTML_SHELL =
-  'HTML generat pel build: enllaça els actius de _nuxt/ i el text es compara a text.spec.js i les metadades (títol, descripció, canonical, Open Graph i JSON-LD) a seo.spec.js';
+  "HTML generat pel build, prerenderitzat amb el contingut (IA-1): enllaça els actius de _nuxt/, el text es compara a text.spec.js i agents-ia.spec.js, i les metadades (títol, descripció, canonical, Open Graph i JSON-LD) a seo.spec.js";
 const NO_METADATA = "sense les metadades EXIF/XMP (càmera, sèrie de l'objectiu); els píxels són idèntics";
 
 const FITXERS = {
@@ -30,8 +30,8 @@ const FITXERS = {
   'fotos/index.html': HTML_SHELL,
   'collaboradors/index.html': HTML_SHELL,
   'contacte/index.html': HTML_SHELL,
-  'robots.txt': 'fitxer nou: permet tot i apunta al sitemap; el cobreix seo.spec.js',
-  'sitemap.xml': 'fitxer nou: les 7 URL canòniques; el cobreix seo.spec.js',
+  'robots.txt': "fitxer nou: permet tot, també als agents d'IA per nom (IA-2), i apunta al sitemap; el cobreix seo.spec.js",
+  'sitemap.xml': 'fitxer nou: les 7 URL canòniques amb lastmod (IA-3); el cobreix seo.spec.js',
   'compartir/llar-sant-pau.jpg': 'fitxer nou: imatge per compartir en xarxes (1200x630); la cobreix seo.spec.js',
   'photos/Llar_Sant_Pau_Bany_Habitacio.webp': NO_METADATA,
   'photos/Llar_Sant_Pau_Bany_Habitacio_26.webp': NO_METADATA,

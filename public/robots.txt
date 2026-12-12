@@ -1,4 +1,23 @@
+# Tots els robots poden llegir tota la web.
 User-agent: *
+Allow: /
+
+# Cercadors i agents d'IA, per nom: cerca (OAI-SearchBot, Claude-SearchBot, PerplexityBot), peticions dels usuaris
+# (ChatGPT-User, Claude-User, Perplexity-User) i entrenament de models (GPTBot, ClaudeBot, Google-Extended,
+# Applebot-Extended, CCBot). Decisió del 2026-12-12: tots permesos.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://coloniesllarsantpau.com/sitemap.xml
