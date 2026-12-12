@@ -167,7 +167,7 @@ const REVISIO_MENU = {
   textAfegit: ['MENÚ'],
 };
 
-// Revisió (2026-11-25, decisió de l'Adrià): la franja del menú d'escriptori fa 112 px a totes les rutes, com a la
+// Revisió (2026-11-25): la franja del menú d'escriptori fa 112 px a totes les rutes, com a la
 // proposta. Tot el contingut puja 48 px: la pàgina fa 48 px menys i la capçalera no es pot comparar.
 const FRANJA_112 = {
   motiu: 'T11: la franja del menú d\'escriptori fa 112 px a totes les rutes (abans, 160 px); la pàgina fa 48 px menys',
