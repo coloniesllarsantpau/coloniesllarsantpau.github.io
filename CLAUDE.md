@@ -40,7 +40,7 @@ El projecte no té tests unitaris: les proves són les de `tests/validacio/`.
 - No fer mai push, PR ni canvis a GitHub: un push a `master` o `main` publica la web de producció.
 - No canviar dependències (`package.json`, `package-lock.json`) sense justificar-ho.
 - Codi en anglès; commits, documentació i comentaris en català.
-- El repo és públic: no escriure detalls de vulnerabilitats ni identificadors d'avisos de seguretat.
+- El repo és públic: no escriure detalls de vulnerabilitats, identificadors d'avisos de seguretat ni resultats d'auditories, tampoc als missatges de commit. Les decisions, els noms de persones i els pendents van a la documentació del projecte (repo privat), no aquí.
 - Commits petits.
 
 ## Dependències
@@ -75,10 +75,10 @@ Les versions de `package.json` són exactes. Els canvis del `package-lock.json` 
 - Com es generen: cada pàgina fa `useHead(seoHead('/ruta'))`, que amb `ssr: true` escriu a l'HTML el títol, `description`, `canonical`, Open Graph i `twitter:card`. El hook `prerender:generate` de `nuxt.config.ts` hi afegeix el JSON-LD de cada ruta (`jsonLdFor`) **abans** de calcular la CSP (és un `<script>` en línia i en queda el hash), i a `200.html` (fallback SPA, sense pàgina) hi posa el títol i la descripció de la portada, sense `canonical` ni `og:url`.
 - JSON-LD (IA-4): un bloc amb `@graph` per ruta. Portada: `LodgingBusiness` (descripció `BUSINESS_DESCRIPTION`, fotos, coordenades del lloc de Maps de `home.mapUrl`, Sant Pau de Segúries > Ripollès > Província de Girona > Catalunya, serveis de `services.ts` com a `amenityFeature`, paraules clau) i `WebSite`. Altres rutes: `BreadcrumbList`. `/excursions`: també `ItemList` de `TouristAttraction` des de `hikes.ts`. La xifra de places és sempre 76.
 - URL canònica: `https://coloniesllarsantpau.com/<ruta>/`, amb barra final.
-- Fitxers a `public/`: `robots.txt` (tots els robots, i els cercadors i agents d'IA per nom, també els d'entrenament, per decisió de l'Adrià del 2026-12-12), `sitemap.xml` (les 7 URL canòniques amb `lastmod`: **en canviar el contingut d'una ruta, cal actualitzar-ne la data**) i `compartir/llar-sant-pau.jpg` (1200×630, retallada de la foto de la portada, sense metadades). En afegir una ruta, cal afegir-la a `seoRoutes`, al sitemap, a `routes.js`, a `nitro.prerender.routes`, a `BREADCRUMB_NAMES` de `seo.spec.js` i a `TEXTS` d'`agents-ia.spec.js`.
+- Fitxers a `public/`: `robots.txt` (tots els robots, i els cercadors i agents d'IA per nom, també els d'entrenament), `sitemap.xml` (les 7 URL canòniques amb `lastmod`: **en canviar el contingut d'una ruta, cal actualitzar-ne la data**) i `compartir/llar-sant-pau.jpg` (1200×630, retallada de la foto de la portada, sense metadades). En afegir una ruta, cal afegir-la a `seoRoutes`, al sitemap, a `routes.js`, a `nitro.prerender.routes`, a `BREADCRUMB_NAMES` de `seo.spec.js` i a `TEXTS` d'`agents-ia.spec.js`.
 - `alt`: descriptiu a les fotos de contingut (a `/fotos` ve del camp `alt` de `app/data/photos.ts`, sense repeticions) i `alt=""` a les decoratives; el logo del menú pren el nom de l'`alt` de la imatge i l'enllaç d'Instagram té `aria-label`.
 - `tests/validacio/tests/seo.spec.js` cobreix, per ruta, el títol, la descripció, el `canonical` i els `og:`, exactes i únics (a l'HTML sense JavaScript, al navegador i en navegar), a més del JSON-LD, `robots.txt`, `sitemap.xml`, la imatge i que cap `<img>` quedi sense `alt`. `agents-ia.spec.js` comprova que el text de cada ruta sigui a l'HTML sense JavaScript, amb els User-Agent de GPTBot i ClaudeBot. Totes dues proves tenen els valors escrits: **en canviar un text a `seo.ts`, a les dades o a una pàgina, cal canviar-lo també a la prova**.
-- Pendent (canvia el que es veu, no descartat): jerarquia de títols (`h1` a les altres rutes), pàgines noves, preguntes freqüents i castellà (IA-6 a IA-11 de la documentació). Cal que l'Albert validi els textos `alt`, la imatge per compartir i `BUSINESS_DESCRIPTION` abans de publicar.
+- Pendents i validacions de textos: a la documentació del projecte.
 
 ## Workflow (CI)
 
